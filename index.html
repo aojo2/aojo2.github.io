@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anthony Ojo | Computer Science, UMBC</title>
+<meta name="description" content="Anthony Ojo, UMBC computer science senior (May 2027) and founder of TIO's Digitals LLC. Automation, AI agent workflows, and ad-tech for DTC and CPG brands.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><nav>
+<a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a><a href="Anthony_Ojo_Resume.pdf">Resume</a>
+</nav></div></header>
+<main class="wrap">
+<div class="hero">
+<h1>Anthony Ojo</h1>
+<p class="sub">Computer Science, University of Maryland, Baltimore County (May 2027)</p>
+<p>I'm a founder of TIO's Digitals LLC, a growth and automation agency for direct-to-consumer and CPG brands. I'm interested in automation and production engineering, AI agent workflows, and ad-tech for DTC and CPG brands.</p>
+<div class="links">
+<a class="btn primary" href="Anthony_Ojo_Resume.pdf">Resume (PDF)</a>
+<a class="btn" href="https://github.com/aojo2">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/anthonyojo">LinkedIn</a>
+</div>
+</div>
+
+<section id="about">
+<h2>About</h2>
+<p>I study computer science at UMBC as a Meyerhoff Scholar (GPA 3.65), with coursework in operating systems, computer networks, computer architecture, and trustworthy AI.</p>
+<p>Since June 2022 I have run TIO's Digitals LLC, where I built an AI production pipeline of 80+ agent workflows and 55 scheduled agent tasks. They write ad scripts, quality-check generated product images, caption videos with Whisper and FFmpeg, and draft customer-service replies that a human approves. I run it on a Linux VPS with Docker, Bash deploy scripts, and a health check that alerts on stale data feeds and restarts failed jobs.</p>
+<p>I also lead a remote creative team of three video editors and a creative strategist, and I run Meta ad testing for several brands, judging each concept against spend and purchase thresholds before scaling or cutting it.</p>
+<p>I'm looking for a new-grad role in production engineering, infrastructure automation, or ad-tech, where I can build systems that watch themselves, fix their own failures, and make people's work measurably faster.</p>
+</section>
+
+<section id="work">
+<h2>Featured work</h2>
+
+<article class="card">
+<h3>adset-judge</h3>
+<p class="meta">Personal project &middot; Python &middot; Solo</p>
+<p>A command-line tool that reads a Meta Ads Manager CSV export and decides kill, keep, raise budget, or scale for each ad set. It turns the rules I use when running ad tests into code: judge whole concepts instead of single ads, wait seven full days, and require a minimum sample ($50 spend, 3 purchases, 3 days, 5 add-to-carts) before calling anything a winner.</p>
+<ul>
+<li>Computes a separate break-even ROAS for each ad set from its margin.</li>
+<li>Normalizes the different column names and date formats Meta exports use, and rolls ad-level rows up to ad sets.</li>
+<li>Includes a synthetic data generator, an HTML report, and 39 unit tests that cover every threshold boundary.</li>
+</ul>
+<p class="tools">Tools: Python, pandas, pytest, HTML/CSS. I designed and wrote all of it.</p>
+<p><a href="https://github.com/aojo2/adset-judge">View on GitHub</a></p>
+</article>
+
+<article class="card">
+<h3>job-watchdog</h3>
+<p class="meta">Personal project &middot; Python &middot; Solo</p>
+<p>A service that watches scheduled jobs through heartbeat files. Each job writes a small JSON file on a regular interval. When a file goes stale, the watchdog raises an alert and restarts the job with exponential backoff, stopping after a set number of attempts so a broken job cannot loop forever.</p>
+<ul>
+<li>Atomic heartbeat writes, so the watchdog never reads a half-written file.</li>
+<li>Alerts through stdout, macOS notifications, or a webhook; the restart counter resets when a job recovers.</li>
+<li>YAML or JSON config, a demo with healthy, dying, and hanging jobs, and 37 unit tests.</li>
+</ul>
+<p class="tools">Tools: Python, PyYAML, pytest. I designed and wrote all of it.</p>
+<p><a href="https://github.com/aojo2/job-watchdog">View on GitHub</a></p>
+</article>
+
+<article class="card">
+<h3>Prompt Injection Attacks on AI Shopping Agents</h3>
+<p class="meta">Research &middot; CMSC 491 Trustworthy AI, UMBC &middot; Sep 2026 to present &middot; Solo</p>
+<p>A benchmark of 30 synthetic store pages that hide malicious instructions in product descriptions, reviews, hidden HTML, and promo banners, to see when they hijack an LLM shopping agent.</p>
+<ul>
+<li>Measures attack success and clean-task success on Gemini Flash, Qwen2.5 7B, and Llama 3.1 8B (the open models run through Ollama).</li>
+<li>Tests three defenses: spotlighting untrusted page text, a user-only system prompt, and a second model that checks each action before it runs.</li>
+</ul>
+<p class="tools">Tools: Python, Ollama, Gemini API. I am the sole researcher. The study is in progress.</p>
+</article>
+
+<article class="card">
+<h3>TIO's Digitals LLC: automation for DTC and CPG brands</h3>
+<p class="meta">Founder and Lead Automation Engineer &middot; Jun 2022 to present</p>
+<p>A growth and automation agency for brands that sell through Meta ads. Together with the AI creative pipeline above, the work covers:</p>
+<ul>
+<li>A real-time profit dashboard in Python and JavaScript that pulls Shopify orders and Meta ad spend every 5 minutes and reports margin, ROAS, and cost per sale per store.</li>
+<li>Boson Studio, a Next.js app that gives the editing team one interface for image, video, and voice generation APIs.</li>
+<li>Self-healing deployment on a Linux VPS: Docker, Bash over SSH, 14 launchd jobs, and a health check that restarts failed jobs.</li>
+</ul>
+<p class="tools">Tools: Python, JavaScript, Next.js, Docker, Shopify Admin GraphQL API, Meta Marketing API, FFmpeg, Whisper. Client and store details are private.</p>
+</article>
+
+<article class="card">
+<h3>Futures Trading System and Prop-Firm Dashboard</h3>
+<p class="meta">Personal project &middot; Jul 2026 to present &middot; Solo</p>
+<p>I turned a rules-based MNQ futures strategy into a written playbook with fixed entry, risk, and drawdown rules, and I grade every trading day against it in a daily journal.</p>
+<p>I also built a dashboard from CSV ledgers that tracks 30 evaluation accounts across 3 prop firms, including spend, payouts, and each firm's drawdown and payout rules, and flags the strictest rule that applies.</p>
+<p class="tools">Tools: Python, CSV, TradingView.</p>
+</article>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Email: <a href="mailto:aojo2@umbc.edu">aojo2@umbc.edu</a></p>
+<p><a href="https://github.com/aojo2">GitHub</a> &middot; <a href="https://www.linkedin.com/in/anthonyojo">LinkedIn</a> &middot; <a href="Anthony_Ojo_Resume.pdf">Resume (PDF)</a></p>
+</section>
+</main>
+<footer><div class="wrap">&copy; 2026 Anthony Ojo</div></footer>
+</body>
+</html>
